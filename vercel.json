@@ -1,0 +1,17 @@
+{
+  "builds": [
+    {
+      "src": "system/api/index.py",
+      "use": "@vercel/python"
+    },
+    {
+      "src": "dashboard/package.json",
+      "use": "@vercel/next"
+    }
+  ],
+  "routes": [
+    { "src": "/run/(.*)", "dest": "system/api/index.py" },
+    { "src": "/health", "dest": "system/api/index.py" },
+    { "src": "/(.*)", "dest": "dashboard/$1" }
+  ]
+}
